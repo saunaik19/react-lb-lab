@@ -1,0 +1,31 @@
+version: "3"
+services:
+  app1:
+    build: .
+    container_name: react-app1
+  app2:
+    build: .
+    container_name: react-app2  
+  app3:
+    build: .
+    container_name: react-app3  
+  app4:
+    build: .
+    container_name: react-app4  
+  app5:
+    build: .
+    container_name: react-app5
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-lb
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - app1
+      - app2
+      - app3
+      - app4
+      - app5
+
